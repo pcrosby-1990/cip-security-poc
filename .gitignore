@@ -1,0 +1,30 @@
+# Python environment — NEVER commit a venv
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Ephemeral crypto material the tests generate at RUNTIME (must never be committed).
+# The tests write certs/keys/CRLs to a fresh tempdir each run; nothing here belongs in git.
+*.pem
+*.key
+*.crl
+*.csr
+*.pfx
+*.p12
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Working outreach doc — excluded from the PUBLIC repo. It carries a personal contact address, and
+# a disclosure letter is a working artifact, not a published one. (The outreach itself was SENT
+# 2026-07-31, so vendor-first is satisfied without publishing the email.)
+PSIRT_EMAIL_DRAFT.md
+
+# LinkedIn marketing card -- local media, not part of the code repo
+linkedin_card.png
