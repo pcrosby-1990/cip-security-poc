@@ -1,0 +1,5 @@
+cip-security-poc
+Copyright 2026 Patrick Crosby (l0gic)
+
+An open proof of concept and IEC 62443-4-2 mapping for CVE-2021-22681.
+Reproduces the fix principle with open tooling; the vendor was notified before publication.
