@@ -26,5 +26,7 @@ Thumbs.db
 # 2026-07-31, so vendor-first is satisfied without publishing the email.)
 PSIRT_EMAIL_DRAFT.md
 
-# LinkedIn marketing card -- local media, not part of the code repo
+# Marketing cards -- local media for social posting, not part of the code repo
 linkedin_card.png
+fb_card.html
+fb_card.png
