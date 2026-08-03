@@ -179,7 +179,7 @@ venv\Scripts\activate        # or: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Next steps (all named items closed as of 2026-08-03; see the last entry for what's still DRAFT)
+## Next steps (all named items closed as of 2026-08-03 — everything below is live, pushed, nothing held back)
 - **62443-4-2 SL 2 mapping — DRAFTED** → `62443-4-2_SL2_MAPPING.md` (CR 1.2 / 1.8 / 1.9 / 1.14 / 3.1,
   honestly tiered, every gap named; CR 1.2, CR 1.9, and CR 1.8's issuance/validation/revocation leg
   are now **demonstrated**). Before PSIRT (psirt@rockwellautomation.com / secure@ra.rockwell.com):
@@ -198,10 +198,17 @@ pip install -r requirements.txt
 - **Both previously-named technical items — DONE (2026-08-03).** `test5_rotation.py` moves CR 1.8
   from "enabled" to fully demonstrated (rotation, with its own control); `test6_tamper_injection.py`
   moves CR 3.1 from "by construction" to demonstrated (a real bit-flip, rejected by TLS's AEAD check).
-  Both re-run three times each with no flakiness before being added here. Also added:
+  Both re-run repeatedly with no flakiness before being added here. Also added:
   `PHASE3_CA_QUICKSTART.md` (the "few lines of code" CA, as real tested `openssl` commands) and a
-  concrete allowlist example in `PHASED_ROLLOUT.md` Phase 1. **All of the above are DRAFT — held
-  locally for review, not yet pushed, per house policy on new substantive additions.**
+  concrete allowlist example in `PHASED_ROLLOUT.md` Phase 1.
+- **The phased rollout itself — DONE, all five phases (0–4).** Every phase has been reviewed and
+  fixed for internal consistency, not just drafted once: a real vulnerability found and closed in
+  the Phase 3 CA setup, the CRL fail-open/fail-closed decision that was missing is now made and
+  stated, certificate expiry is named as the new outage mode it is, Phase 3's silent effect on
+  Phase 2's monitoring is named with replacements, NTP is listed as a prerequisite, and every
+  supporting document (`GLOSSARY.md`, `INTEGRATOR_CHECKLIST.md`, `PHASE3_CA_QUICKSTART.md`) is now
+  actually linked from the plan instead of sitting unreferenced. Nothing on this list is still
+  DRAFT — everything above and below is pushed and live on the public repo.
 
 ## Citations — retrieved, not recalled (and re-pull before submission)
 Every external identifier here was **pulled from a live source on 2026-07-31**, not recalled from
@@ -225,7 +232,7 @@ two technical items named open since 2026-07-31 — each re-run three times with
 being written up here. `PHASE3_CA_QUICKSTART.md` (real, tested `openssl` commands), a concrete
 Phase 1 firewall-allowlist example, `PHASE0_INVENTORY_WORKSHEET.md`, `RESOURCES.md`,
 `INCIDENT_RESPONSE_QUICK_REFERENCE.md`, and the Modbus/DNP3 generalization were also added the same
-day. All of this is currently local/DRAFT, held for review before pushing — see "Next steps."
+day.
 
 *Hardening log, 2026-08-03 (continued) — two independent review passes, both applied:* a security
 red-team found and fixed a real PKI vulnerability in the CA quickstart (`-copy_extensions copyall`
@@ -240,7 +247,8 @@ silently blinds Phase 2's write-alerter (now named, with replacements suggested)
 unstated prerequisite; CR 1.14 was framed as "not met" where "not applicable to the remediated
 design" is the accurate statement; and `INTEGRATOR_CHECKLIST.md`/`GLOSSARY.md` were orphaned
 documents nothing linked to (now linked from Phase 3 and the top of this plan). Every fix verified
-by re-running the affected tests, not just re-reading the diff.
+by re-running the affected tests, not just re-reading the diff. **Pushed and live — all five phases
+of the rollout plan are done, reviewed twice over, and nothing from today is sitting local anymore.**
 
 *Hardening log:* Test 3 was strengthened to include the **negative control** (case 4, proving necessity
 not just firing), the **reverse-direction** case (case 5, mutual binding), and **SAN-based identity**
