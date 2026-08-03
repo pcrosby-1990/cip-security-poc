@@ -36,6 +36,13 @@ The highest-impact, cheapest actions. Do these before anything else.
   side or the internet.
 - Lock down the **engineering workstation** (the machine that runs Studio 5000) — it is the highest-
   value pivot; treat it as sensitive.
+- **Rockwell's own reference for this phase:** the *Converged Plantwide Ethernet (CPwE) Design and
+  Implementation Guide* covers exactly this ground — segmentation, firewalls, and architectures for
+  legacy equipment — in more depth than a from-scratch plan can:
+  https://literature.rockwellautomation.com/idc/groups/literature/documents/td/enet-td001_-en-p.pdf
+  Rockwell pointed to this document directly (PSIRT reply, 2026-08-03) when asked what to do for
+  hardware that can't reach CIP Security. Treat it as the authoritative architecture reference; this
+  phase is the small-utility sequencing layer on top of it, not a competing plan.
 
 ## Phase 2 — Compensating controls, because it's unpatchable (weeks · modest cost)
 For the residual risk that segmentation doesn't cover — and as the **durable control if the hardware

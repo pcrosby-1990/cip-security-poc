@@ -13,6 +13,26 @@ precisely:** no agency has formally attributed the *Minnesota incident specifica
 group — only the broader ongoing campaign is. This folder is the technical-fix side, kept
 separate from the incident investigation on purpose.
 
+## Vendor status (updated 2026-08-03)
+
+Rockwell PSIRT (psirt@rockwellautomation.com) and RA Secure Mail (secure@ra.rockwell.com) were
+contacted 2026-07-31, before this repository and writeup went live (~30 minutes before, by file
+timestamps). Rockwell's security architecture team reviewed the repository and replied 2026-08-03.
+Quoted directly, not paraphrased into a stronger claim than they made:
+
+> Rockwell Automation does not endorse or validate your interpretation, your IEC 62443-4-2 mapping,
+> or any conclusions drawn from the proof of concept. Please do not represent the work as reviewed,
+> approved, or endorsed by Rockwell Automation... the scripts demonstrate general cryptographic and
+> authentication principles rather than anything specific to CIP Security or to CVE-2021-22681.
+
+**This work has not been reviewed, approved, or endorsed by Rockwell Automation, full stop.** Their
+technical characterization — general principles, not CIP-Security-specific — is the same distinction
+"The hard boundary" table below already draws about this repo's own claims; their review confirms it
+independently rather than contesting it. For utilities on hardware that can't reach CIP Security,
+Rockwell pointed to their own **Converged Plantwide Ethernet (CPwE) Design and Implementation Guide**
+(cited in `PHASED_ROLLOUT.md` Phase 1) — the existing vendor resource this project tries to route
+people toward rather than duplicate.
+
 ## Three different failures — keep them distinct
 
 A disclosure packet lives or dies on not smearing these together, because each has a different fix:
@@ -106,9 +126,9 @@ pip install -r requirements.txt
 - **Phased rollout — DRAFTED** → `PHASED_ROLLOUT.md` (Phase 0 stop-the-bleeding · 1 segment · 2
   compensating controls · 3 CIP Security/PKI, hardware-permitting · 4 operate). Right-sized for a small
   utility; honest that CIP Security is hardware-gated, so Phases 0–2 carry the risk reduction regardless.
-- **Still open — the actual remaining item:** responsible-disclosure sequencing. PSIRT contact
-  first, public writeup / LinkedIn after, so the chain of provenance is documented in order. Not yet
-  drafted: the PSIRT email itself.
+- **Responsible-disclosure sequencing — DONE.** PSIRT contacted 2026-07-31, repo/writeup live ~30
+  minutes later the same day, Rockwell's reply 2026-08-03. Full detail in "Vendor status" above;
+  nothing left open on this item.
 - **Two small technical items, named not smuggled** (per the mapping doc's own summary): a
   *rotation* test (re-issue + retire) to move CR 1.8 from "enabled" to fully demonstrated, and a
   *tamper-injection* test to move CR 3.1 from "by construction" to demonstrated. Neither is
