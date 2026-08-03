@@ -1,8 +1,8 @@
 # cip-security-poc — proving the fix *principle* behind CVE-2021-22681 (not just its flaw)
 
-Four runnable scripts. Real EtherNet/IP protocol traffic, real cryptography, zero Rockwell
-software or licensing anywhere in the chain. Built to test a claim *before* writing it up, not
-to argue for it on faith.
+Six runnable scripts — real EtherNet/IP protocol traffic (Test 1), real TLS/PKI mechanics
+(Tests 3–6) — zero Rockwell software or licensing anywhere in the chain. Built to test a claim
+*before* writing it up, not to argue for it on faith.
 
 Provenance: built 2026-07-31, alongside a parallel investigation into the Braham, MN
 WWTF — one of the **four utilities publicly disclosed** in the coordinated Minnesota water-sector
@@ -124,14 +124,48 @@ credential can be taken *back*.
 python test4_revocation.py
 ```
 
+### `test5_rotation.py` — the lifecycle leg Test 4 didn't close: rotation
+Issues a **replacement** credential (`v2`) for the same identity (`engineer-1`) already holding a
+valid one (`v1`). **THE CONTROL (case 3):** `v1` is presented again *after* `v2` exists but *before*
+`v1` is explicitly retired → **still GRANTED** — proving re-issuance alone does not retire the old
+credential. Only after `v1` is explicitly added to the CRL (case 4) is it denied; `v2` is unaffected
+throughout (case 5) — the identity never loses access during the transition. CR 1.8's "issue a
+replacement and retire the prior one" is two actions, and this shows both, separately.
+```
+python test5_rotation.py
+```
+
+### `test6_tamper_injection.py` — the leg CR 3.1 named as "by construction" only: a dedicated integrity test
+A record-level relay sits between a real mutual-TLS client and server, forwarding TLS records by
+parsing only the 5-byte header — it never sees the encrypted payload's plaintext. **Control:** every
+byte forwarded unmodified → message delivered intact. **Tamper:** one bit flipped inside a live
+Application Data record's ciphertext → the receiving TLS stack's AEAD check fails
+(`SSLV3_ALERT_BAD_RECORD_MAC`) and the connection is torn down — corrupted data is never delivered as
+if it were valid.
+**Which byte, and why it's specified:** a TLS 1.2 AEAD record body is
+`explicit_nonce(8) ‖ ciphertext ‖ auth_tag(16)`, so byte 0 is the *nonce*, not the payload. Flipping
+the nonce also trips the AEAD check — but by garbling decryption rather than by the tag catching an
+altered payload. CR 3.1 is about unauthorised **modification of transmitted information**, so the
+flip targets a byte in the middle of the ciphertext, and the test then demonstrates exactly the
+sentence it claims.
+```
+python test6_tamper_injection.py
+```
+
 ## Scope boundaries (what is NOT claimed)
 
-- **Revocation — now demonstrated (`test4_revocation.py`); rotation — not yet.** Per-device
-  *uniqueness* (Test 3) is not the same as *revocability*; **Test 4 closes that gap** — a still-valid,
-  unexpired, CA-signed credential is granted before revocation and **denied after**, solely because the
-  CA-signed CRL now lists its serial. **Rotation** (re-issue a replacement credential and retire the
-  old one) is closely related and *enabled* by the same PKI, but is not separately demonstrated here —
-  so "per-device identity binding" still must not silently expand into "rotation solved."
+- **Revocation and rotation — both now demonstrated.** Per-device *uniqueness* (Test 3) is not the
+  same as *revocability*; **Test 4** closes that gap — a still-valid, unexpired, CA-signed credential
+  is granted before revocation and **denied after**. **Test 5** closes the remaining lifecycle gap,
+  **rotation** — re-issuing a replacement credential for the same identity and explicitly retiring the
+  prior one, with its own negative control showing the two are separate actions.
+- **TLS 1.2 in these scripts is a TEST-DETERMINISM ARTIFACT, not a deployment recommendation.**
+  Every script pins `maximum_version = TLSv1_2` for two reasons that are about *observability*, not
+  security: under TLS 1.2 a missing or rejected client certificate fails **during** the handshake, so
+  the test gets a deterministic, attributable error rather than TLS 1.3's post-handshake failure; and
+  the record content type stays visible in the clear, which Test 6's relay needs in order to identify
+  an Application Data record at all. **Deploy the highest TLS version your devices support** — TLS 1.3
+  where available. Nothing in this repo should be read as advice to cap a production system at 1.2.
 - **Constant-time (low severity, named for hygiene).** The identity string compares
   (`presented == KEY`, `identity in SAN`) are not constant-time. Not exploitable here — the compared
   values are public-ish identity strings and TLS has already done the real cryptographic
@@ -145,7 +179,7 @@ venv\Scripts\activate        # or: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Next steps (one real item left, plus two small optional ones)
+## Next steps (all named items closed as of 2026-08-03; see the last entry for what's still DRAFT)
 - **62443-4-2 SL 2 mapping — DRAFTED** → `62443-4-2_SL2_MAPPING.md` (CR 1.2 / 1.8 / 1.9 / 1.14 / 3.1,
   honestly tiered, every gap named; CR 1.2, CR 1.9, and CR 1.8's issuance/validation/revocation leg
   are now **demonstrated**). Before PSIRT (psirt@rockwellautomation.com / secure@ra.rockwell.com):
@@ -161,10 +195,13 @@ pip install -r requirements.txt
   one), `RESOURCES.md` (free CISA / EPA / WaterISAC / AWWA assistance, verified live, not recalled),
   and `INCIDENT_RESPONSE_QUICK_REFERENCE.md` (a first-60-minutes card, explicitly not a full IR
   plan — safety of operations always comes first in it).
-- **Two small technical items, named not smuggled** (per the mapping doc's own summary): a
-  *rotation* test (re-issue + retire) to move CR 1.8 from "enabled" to fully demonstrated, and a
-  *tamper-injection* test to move CR 3.1 from "by construction" to demonstrated. Neither is
-  load-bearing for the central claim; both are small if picked up.
+- **Both previously-named technical items — DONE (2026-08-03).** `test5_rotation.py` moves CR 1.8
+  from "enabled" to fully demonstrated (rotation, with its own control); `test6_tamper_injection.py`
+  moves CR 3.1 from "by construction" to demonstrated (a real bit-flip, rejected by TLS's AEAD check).
+  Both re-run three times each with no flakiness before being added here. Also added:
+  `PHASE3_CA_QUICKSTART.md` (the "few lines of code" CA, as real tested `openssl` commands) and a
+  concrete allowlist example in `PHASED_ROLLOUT.md` Phase 1. **All of the above are DRAFT — held
+  locally for review, not yet pushed, per house policy on new substantive additions.**
 
 ## Citations — retrieved, not recalled (and re-pull before submission)
 Every external identifier here was **pulled from a live source on 2026-07-31**, not recalled from
@@ -182,6 +219,28 @@ a purchased standard copy before submission, not writing the mapping itself.
 
 ---
 *l0gic — Patrick Crosby · 2026-07-31.*
+
+*Hardening log, 2026-08-03:* `test5_rotation.py` and `test6_tamper_injection.py` added, closing the
+two technical items named open since 2026-07-31 — each re-run three times with no flakiness before
+being written up here. `PHASE3_CA_QUICKSTART.md` (real, tested `openssl` commands), a concrete
+Phase 1 firewall-allowlist example, `PHASE0_INVENTORY_WORKSHEET.md`, `RESOURCES.md`,
+`INCIDENT_RESPONSE_QUICK_REFERENCE.md`, and the Modbus/DNP3 generalization were also added the same
+day. All of this is currently local/DRAFT, held for review before pushing — see "Next steps."
+
+*Hardening log, 2026-08-03 (continued) — two independent review passes, both applied:* a security
+red-team found and fixed a real PKI vulnerability in the CA quickstart (`-copy_extensions copyall`
+let a malicious certificate request self-declare `CA:TRUE`; fixed via explicit `-extfile`, verified
+against a deliberately malicious request both ways) and corrected test6 to flip the ciphertext
+specifically rather than byte 0 (the nonce), plus a real thread-safety fix and dependency pinning.
+A separate structural audit — reading the phases as a system across time, not a checklist — found
+and fixed: Phase 3's "few lines" headline hid that revocation/rotation aren't simple; CRL
+fail-open/fail-closed was never decided (now is, with a default and reasoning); certificate expiry
+was a new, unnamed outage mode (Phase 4 now carries Test 5's own safe-overlap lesson); Phase 3
+silently blinds Phase 2's write-alerter (now named, with replacements suggested); NTP was an
+unstated prerequisite; CR 1.14 was framed as "not met" where "not applicable to the remediated
+design" is the accurate statement; and `INTEGRATOR_CHECKLIST.md`/`GLOSSARY.md` were orphaned
+documents nothing linked to (now linked from Phase 3 and the top of this plan). Every fix verified
+by re-running the affected tests, not just re-reading the diff.
 
 *Hardening log:* Test 3 was strengthened to include the **negative control** (case 4, proving necessity
 not just firing), the **reverse-direction** case (case 5, mutual binding), and **SAN-based identity**

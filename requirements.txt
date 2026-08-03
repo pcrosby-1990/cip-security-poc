@@ -1,3 +1,18 @@
-cpppo
-pycomm3
-cryptography
+# Pinned deliberately. This repo may be run by a small utility to convince itself of a
+# security property, so two things matter beyond "it installs":
+#   1. SUPPLY CHAIN -- an unpinned `pip install` resolves to whatever is current at install
+#      time, including a compromised release. Pins make the dependency set a stated fact.
+#   2. REPRODUCIBILITY -- a security demonstration that cannot be re-run against the same
+#      versions is not evidence. These are the exact versions the published results were
+#      produced with (2026-08-03).
+#
+# For a stricter posture, generate hashes and install with --require-hashes:
+#     pip install pip-tools && pip-compile --generate-hashes requirements.txt
+# That pins transitive dependencies too, which is the part version pins alone do not cover.
+
+cpppo==5.2.5           # EtherNet/IP + CIP simulator -- Test 1's no-auth baseline
+cryptography==50.0.0   # X.509 + TLS material for Tests 3-6
+
+# pycomm3 was previously listed here and is NOT imported by any script in this repo
+# (verified 2026-08-03: referenced in 0 of 6). Removed -- an unused dependency is
+# install-time and supply-chain surface bought for nothing.
