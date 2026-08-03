@@ -9,6 +9,15 @@ line of advice into a real artifact instead of leaving it as prose.
 correctly-scoped information; a guessed answer is not — it's exactly the kind of silent gap Phase
 0's Shodan self-check (see `PHASED_ROLLOUT.md`) exists to close.
 
+**Handling rule — treat the finished worksheet as sensitive.** A blank worksheet is a form. A
+*filled* one is a single table listing which of your devices are reachable, which cannot
+authenticate, which are unsegmented, and which still hold factory credentials — which makes the
+completed file more useful to someone attacking you than to almost anyone else. Keep it off
+internet-facing shares and out of unencrypted email, give it only to the staff and integrators who
+actually need it, and if it leaves the utility, ask the recipient how they intend to store it. This
+is not a reason to skip the inventory — you cannot protect what you have not listed — it's a reason
+to keep the result somewhere deliberate.
+
 | Device / Location | Make & Model | Firmware Version | Protocol(s) in use | Internet-reachable? | Auth-capable (CIP Security / TLS / equivalent)? | Segmented from IT & internet? | Default credentials changed? | Last reviewed |
 |---|---|---|---|---|---|---|---|---|
 | *EXAMPLE (illustrative only — replace with your own)* | ControlLogix 5580 | Unknown — check | EtherNet/IP + CIP | Unknown — run Shodan self-check | No (legacy hardware) | No | Unknown | 2026-08-03 |

@@ -16,6 +16,13 @@ here should ever delay an action needed to keep the system operating safely.
 
 - **CISA, 24/7:** report@cisa.gov · **(888) 282-0870** — report anomalous activity even before
   you're fully sure. That's what the line is for.
+- **Ask about mandatory reporting on that first call.** There is a federal reporting regime —
+  **CIRCIA**, the Cyber Incident Reporting for Critical Infrastructure Act — with a **72-hour**
+  clock for a covered entity's substantial cyber incidents and **24 hours** for a ransom payment.
+  Whether, and exactly when, it binds *your* utility turns on rulemaking status and your
+  covered-entity determination, and this document deliberately will not answer that for you. But
+  make it your first question on the call: if a clock is running, it started when the incident did,
+  not when you finish investigating.
 - **Your state drinking-water primacy agency.** Many states have their own incident-reporting
   requirement on top of the federal one; this varies by state and isn't something this document can
   state accurately for all fifty — check locally.
@@ -33,6 +40,9 @@ here should ever delay an action needed to keep the system operating safely.
   overwrite them.
 - **Do isolate, if it doesn't compromise safe operation** — pull the affected segment off the
   network rather than the internet at large, if that's enough and operations allow it.
+- **Do coordinate off the suspect network.** If an intruder is in your email or your network,
+  planning the response *there* tells them exactly what you know and how fast you're moving. Use
+  phones, or accounts that don't live on the affected systems, until you know what's clean.
 
 ## After the immediate moment
 

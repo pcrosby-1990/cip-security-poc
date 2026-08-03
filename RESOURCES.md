@@ -42,6 +42,14 @@ Program are named, in CISA's own materials, as funding routes for exactly this k
 work — worth asking your state drinking-water primacy agency about before assuming Phases 1–3 have
 to come out of an already-tight operating budget.
 
+**Status caveat on SLCGP specifically (checked 2026-08-03):** the State and Local Cybersecurity
+Grant Program's authorization **lapsed on 2026-01-30** (originally 2025-09-30, extended by
+continuing resolution), and reauthorization is pending rather than settled. Several states were
+still administering FY2026 rounds after that date, so the accurate description is
+*lapsed-and-pending*, not *closed* — ask your state's administering agency whether a round is
+actually open rather than assuming it either way. The State Revolving Funds are a separate
+authority and are not affected by this.
+
 ---
 *l0gic — Patrick Crosby, 2026-08-03. Verify current availability before relying on any program
 above — this is a starting point, not a guarantee any of it is still open.*
