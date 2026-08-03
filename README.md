@@ -33,6 +33,33 @@ Rockwell pointed to their own **Converged Plantwide Ethernet (CPwE) Design and I
 (cited in `PHASED_ROLLOUT.md` Phase 1) — the existing vendor resource this project tries to route
 people toward rather than duplicate.
 
+## This shape isn't Rockwell-specific
+
+Test 1's finding — no authentication in the protocol's default state — is not unique to
+EtherNet/IP. **Modbus TCP**, still one of the most widely deployed protocols in water/wastewater
+control systems, has no authentication concept in the protocol specification at all; it dates to
+1979 serial communications and was never designed with security in mind. CISA has repeatedly named
+exactly this failure across ICS advisories (e.g. Mitsubishi Electric's MELSEC iQ-F series: "MODBUS/TCP
+lacks proper authentication," allowing unauthorized read/write/halt). The Modbus Organization's own
+answer, **Modbus/TCP Security**, is TLS encapsulation with X.509 certificates — structurally the same
+fix category Test 3 demonstrates here, standardized at the protocol-organization level instead of
+one vendor's. **DNP3** has an optional Secure Authentication extension (SAv5, standardized 2012);
+independent analysis and implementer accounts both describe it as rarely configured in practice,
+citing interoperability gaps between OT manufacturers and genuine protocol complexity — leaving the
+same exposure Test 1 demonstrates for EtherNet/IP.
+
+**The architectural point, stated precisely so it isn't oversold:** Test 3's fix — mutual TLS,
+per-device identity bound in the certificate (not just CA validity), revocation via CRL — operates
+at the transport layer, not the ICS application protocol. The *principle* is equally applicable
+underneath Modbus, DNP3, or a proprietary protocol; what changes is the wrapper, not the shape of
+the fix. **This repo has not built or run a Modbus- or DNP3-specific PoC** — this is an
+architectural generalization from public documentation, held to the same "demonstrated vs. sourced"
+tiering as everything else here, not a new tested claim.
+
+Sources: [CISA ICS advisories on Modbus/TCP authentication gaps — Industrial Cyber](https://industrialcyber.co/cisa/cisa-reports-critical-ics-vulnerabilities-across-mitsubishi-schneider-delta-ge-vernova-hitachi-energy-systems/)
+· [Modbus/TCP Security overview — Veridify](https://www.veridify.com/ot-security-cybersecurity-for-modbus/)
+· [DNP3 SAv5/SAv6 adoption challenges — Step Function I/O](https://stepfunc.io/blog/case-against-dnp3-sav6/)
+
 ## Three different failures — keep them distinct
 
 A disclosure packet lives or dies on not smearing these together, because each has a different fix:
@@ -129,6 +156,11 @@ pip install -r requirements.txt
 - **Responsible-disclosure sequencing — DONE.** PSIRT contacted 2026-07-31, repo/writeup live ~30
   minutes later the same day, Rockwell's reply 2026-08-03. Full detail in "Vendor status" above;
   nothing left open on this item.
+- **Added 2026-08-03 — turning advice into artifacts a small utility can actually use:**
+  `PHASE0_INVENTORY_WORKSHEET.md` (a fillable device inventory, not just the instruction to make
+  one), `RESOURCES.md` (free CISA / EPA / WaterISAC / AWWA assistance, verified live, not recalled),
+  and `INCIDENT_RESPONSE_QUICK_REFERENCE.md` (a first-60-minutes card, explicitly not a full IR
+  plan — safety of operations always comes first in it).
 - **Two small technical items, named not smuggled** (per the mapping doc's own summary): a
   *rotation* test (re-issue + retire) to move CR 1.8 from "enabled" to fully demonstrated, and a
   *tamper-injection* test to move CR 3.1 from "by construction" to demonstrated. Neither is

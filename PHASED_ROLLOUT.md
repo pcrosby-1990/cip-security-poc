@@ -24,7 +24,8 @@ The highest-impact, cheapest actions. Do these before anything else.
 - **Self-check exposure** (e.g. Shodan against the utility's public IP ranges) to confirm nothing
   Logix-family is internet-reachable on native ports (44818/EtherNet-IP, 2222, etc.).
 - **Inventory:** every Logix-family device, firmware version, and whether it is (or was) reachable.
-  You cannot protect what you have not listed.
+  You cannot protect what you have not listed. `PHASE0_INVENTORY_WORKSHEET.md` is a fillable version
+  of this line — an operator and an integrator can finish it in an afternoon.
 - **Change any default credentials; disable unused services/ports** on the controllers and the
   engineering workstation.
 
@@ -71,8 +72,13 @@ Because the flaw never gets patched away, the safe state must be *maintained*:
 - **Revocation process:** who revokes a credential, and when (engineer offboarding, device
   decommission, suspected compromise). This is the operational half of Phase 3's cryptography.
 - **Rotation schedule** for certificates.
-- **Monitoring + an incident-response runbook** sized for the utility (a one-page playbook, not a SOC).
+- **Monitoring + an incident-response runbook** sized for the utility (a one-page playbook, not a
+  SOC) — `INCIDENT_RESPONSE_QUICK_REFERENCE.md` is a starting point for the first 60 minutes; build
+  your actual runbook with your primacy agency and an integrator, don't stop at this card.
 - **Periodic re-exposure check** (repeat the Phase 0 Shodan/self-scan on a schedule).
+- **Know who's already offering free help:** `RESOURCES.md` lists CISA, EPA's technical assistance
+  program, WaterISAC, and AWWA — several of Phases 1–4 can be done *with* one of these rather than
+  alone.
 
 ---
 
